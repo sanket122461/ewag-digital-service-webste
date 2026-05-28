@@ -1,0 +1,48 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Get a free hosted Postgres database in seconds: `npx create-db`
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+model Inquiry {
+  id        String   @id @default(cuid())
+  name      String
+  email     String
+  phone     String
+  business  String
+  businessType String
+  service   String
+  message   String
+  status    String   @default("new") // new, contacted, converted
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Service {
+  id    String @id @default(cuid())
+  title String
+  body  String
+  icon  String
+}
+
+model PortfolioItem {
+  id       String @id @default(cuid())
+  category String // Website, Funnel, Automation, Creative
+  title    String
+  result   String
+  tools    String
+}
+
+model Testimonial {
+  id        String @id @default(cuid())
+  quote     String
+  author    String
+  featured  Boolean @default(false)
+}
